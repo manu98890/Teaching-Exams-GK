@@ -1,117 +1,104 @@
-/* --- 1. පද්ධති සැකසුම් (Variables) --- */
+/* --- 1. CSS Variables --- */
 :root {
-    --primary: #1a73e8;
-    --success: #28a745;
-    --danger: #dc3545;
-    --bg-light: #f8f9fa;
-    --sidebar-width: 260px;
-    --shadow: 0 4px 15px rgba(0,0,0,0.05);
+    --primary-blue: #1a73e8;
+    --sidebar-bg: #ffffff;
+    --main-bg: #f0f4f8;
+    --text-dark: #2c3e50;
+    --card-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    --hover-shadow: 0 15px 35px rgba(26, 115, 232, 0.15);
 }
 
-* { box-sizing: border-box; margin: 0; padding: 0; }
-body { font-family: 'Segoe UI', system-ui, sans-serif; background-color: var(--bg-light); color: #333; }
+/* --- 2. Base Setup --- */
+* { box-sizing: border-box; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+body { background-color: var(--main-bg); margin: 0; color: var(--text-dark); overflow-x: hidden; }
 
-/* --- 2. Layout (Sidebar & Main Area) --- */
-.dashboard-layout { display: flex; min-height: 100vh; }
+/* --- 3. Sidebar (Desktop) --- */
+.dashboard-layout { display: flex; }
+.sidebar { width: 260px; background: var(--sidebar-bg); padding: 30px 20px; position: fixed; height: 100vh; border-right: 1px solid rgba(0,0,0,0.05); z-index: 1000; }
+.sidebar h3 { color: var(--primary-blue); font-size: 24px; margin-bottom: 30px; text-align: center; font-weight: 800; }
+.sidebar a { display: flex; align-items: center; padding: 14px 18px; color: #5f6368; text-decoration: none; border-radius: 12px; margin-bottom: 10px; font-weight: 600; transition: all 0.3s ease; }
+.sidebar a:hover, .sidebar a.active { background: var(--primary-blue); color: white !important; box-shadow: 0 4px 12px rgba(26, 115, 232, 0.3); }
 
-.sidebar {
-    width: var(--sidebar-width); background: white; padding: 30px 20px;
-    position: fixed; height: 100vh; border-right: 1px solid #eee;
-    z-index: 1000; transition: 0.3s;
-}
+/* --- 4. Main Content Area --- */
+.main-content { flex: 1; margin-left: 260px; padding: 40px; min-height: 100vh; width: calc(100% - 260px); }
 
-.sidebar h3 { color: var(--primary); text-align: center; margin-bottom: 25px; font-weight: 800; }
+/* --- 5. Modern Quiz Grid --- */
+.quiz-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 25px; }
+.quiz-card { background: white; border-radius: 20px; padding: 30px 20px; text-align: center; position: relative; overflow: hidden; transition: all 0.4s; box-shadow: var(--card-shadow); border: 1px solid rgba(255, 255, 255, 0.8); }
+.quiz-card:hover { transform: translateY(-10px); box-shadow: var(--hover-shadow); }
 
-.sidebar a, .sidebar-link {
-    display: flex; align-items: center; padding: 12px 15px;
-    color: #555; text-decoration: none; border-radius: 10px;
-    margin-bottom: 8px; font-weight: 600; transition: 0.3s;
-}
+/* GK Colors 1-50 (උඹේ පරණ ටික) */
+.cat-gk1 { border-top: 6px solid #ff9f43; } .cat-gk2 { border-top: 6px solid #ee5253; }
+.cat-gk3 { border-top: 6px solid #0abde3; } .cat-gk4 { border-top: 6px solid #10ac84; }
+.cat-gk5 { border-top: 6px solid #5f27cd; } .cat-gk6 { border-top: 6px solid #2ecc71; }
+.cat-gk7 { border-top: 6px solid #3498db; } .cat-gk8 { border-top: 6px solid #9b59b6; }
+.cat-gk9 { border-top: 6px solid #e67e22; } .cat-gk10 { border-top: 6px solid #1abc9c; }
 
-.sidebar a:hover, .sidebar a.active { background: var(--primary); color: white !important; }
+/* --- 6. Profile & Containers --- */
+.profile-card, .quiz-container, .login-container { background: white; border-radius: 24px; padding: 40px; box-shadow: var(--card-shadow); max-width: 800px; margin: 0 auto; }
 
-.main-content { flex: 1; margin-left: var(--sidebar-width); padding: 40px; transition: 0.3s; }
-
-/* --- 3. Modern Quiz Cards & 50 Colors --- */
-.quiz-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 20px; }
-
-.quiz-card {
-    background: white; border-radius: 18px; padding: 30px 20px;
-    text-align: center; transition: 0.3s; box-shadow: var(--shadow);
-    border: 1px solid #f0f0f0; border-top: 6px solid var(--primary);
-}
-
-.quiz-card:hover { transform: translateY(-8px); box-shadow: 0 10px 25px rgba(0,0,0,0.1); }
-
-/* GK 1-50 වර්ණ රටාව (Cyclic Colors) */
-.quiz-card:nth-child(10n+1) { border-top-color: #FF5733; } .quiz-card:nth-child(10n+2) { border-top-color: #33FF57; }
-.quiz-card:nth-child(10n+3) { border-top-color: #3357FF; } .quiz-card:nth-child(10n+4) { border-top-color: #F333FF; }
-.quiz-card:nth-child(10n+5) { border-top-color: #FF33A1; } .quiz-card:nth-child(10n+6) { border-top-color: #33FFF3; }
-.quiz-card:nth-child(10n+7) { border-top-color: #F3FF33; } .quiz-card:nth-child(10n+8) { border-top-color: #FF8333; }
-.quiz-card:nth-child(10n+9) { border-top-color: #8333FF; } .quiz-card:nth-child(10n+10) { border-top-color: #33FF83; }
-
-/* --- 4. Quiz Logic (Correct/Wrong Colors) --- */
-.option-btn {
-    width: 100%; padding: 15px; margin: 10px 0;
-    background: #f8f9fa; border: 1px solid #ddd;
-    border-radius: 10px; cursor: pointer; text-align: left;
-    font-size: 16px; transition: 0.2s;
-}
-
-.option-btn.correct { 
-    background-color: var(--success) !important; color: white !important; 
-    border-color: #1e7e34 !important; box-shadow: 0 4px 10px rgba(40,167,69,0.3);
-}
-
-.option-btn.wrong { 
-    background-color: var(--danger) !important; color: white !important; 
-    border-color: #bd2130 !important; box-shadow: 0 4px 10px rgba(220,53,69,0.3);
-}
-
-/* Nav Dots */
-.nav-dot { width: 35px; height: 35px; border-radius: 6px; background: #eee; display: flex; align-items: center; justify-content: center; cursor: pointer; }
-.nav-dot.active { border: 2px solid var(--primary); font-weight: bold; }
-.nav-dot.correct-nav { background: var(--success) !important; color: white; }
-.nav-dot.wrong-nav { background: var(--danger) !important; color: white; }
-
-/* --- 📱 5. Mobile Specific Fixes (🛑 වැදගත්ම කොටස) --- */
+/* --- 📱 8. Mobile Optimization (🛑 මම පිරිසිදු කළ කොටස) --- */
 @media (max-width: 768px) {
-    .sidebar {
-        width: 100%; height: auto; position: sticky; top: 0;
-        display: flex; overflow-x: auto; padding: 10px; border-right: none;
-        border-bottom: 1px solid #eee;
-    }
-    .sidebar h3, .sidebar hr { display: none; }
-    .sidebar a { white-space: nowrap; margin-right: 8px; margin-bottom: 0; padding: 10px 15px; font-size: 13px; }
-
-    .main-content { margin-left: 0; padding: 20px; }
+    .dashboard-layout { flex-direction: column; }
+    .sidebar { width: 100% !important; height: auto !important; position: sticky !important; top: 0; left: 0; padding: 10px !important; display: flex !important; flex-direction: row !important; overflow-x: auto !important; white-space: nowrap; box-shadow: 0 2px 10px rgba(0,0,0,0.1); border-right: none !important; border-bottom: 1px solid #eee; background: #fff; z-index: 1001; }
+    .sidebar h3 { display: none; }
+    .sidebar a { padding: 10px 15px !important; margin-right: 5px !important; margin-bottom: 0 !important; font-size: 13px !important; flex-shrink: 0; }
+    .main-content { margin-left: 0 !important; padding: 15px !important; width: 100% !important; }
     .quiz-grid { grid-template-columns: 1fr; }
-
-    /* 📋 Table to Card View Logic */
-    table, thead, tbody, th, td, tr { display: block; }
-    thead tr { position: absolute; top: -9999px; left: -9999px; } /* Header හංගනවා */
-    
-    tr { 
-        background: white; border-radius: 15px; margin-bottom: 15px; 
-        padding: 15px; box-shadow: var(--shadow); border: 1px solid #eee;
-    }
-    
-    td { 
-        border: none; border-bottom: 1px solid #f1f1f1; position: relative;
-        padding-left: 50% !important; text-align: right !important; min-height: 45px;
-        display: flex; align-items: center; justify-content: flex-end;
-    }
-    
-    td:before { 
-        position: absolute; left: 15px; width: 45%; padding-right: 10px; 
-        white-space: nowrap; content: attr(data-label); /* HTML එකේ label එක පෙන්වනවා */
-        font-weight: bold; color: var(--primary); text-align: left;
-    }
-    
-    td:last-child { border-bottom: none; }
+    .profile-card, .quiz-container { padding: 20px; border-radius: 18px; }
+    #question-nav { gap: 4px; }
+    .nav-dot { width: 30px; height: 30px; font-size: 11px; }
 }
 
-/* Containers */
-.quiz-container, .profile-card, .login-container {
-    width: 100%; padding: 30px; border-radius: 20px; margin: 0 auto;
+/* --- 🛑 9. Updated Fixes (Answers & Interactivity) --- */
+.option-btn { width: 100% !important; padding: 16px 20px !important; margin-bottom: 12px !important; border-radius: 12px !important; border: 2px solid #ddd !important; text-align: left !important; background-color: #ffffff !important; color: #2c3e50 !important; cursor: pointer; font-size: 16px; font-weight: 600 !important; transition: 0.2s; display: block !important; }
+.option-btn.correct { background-color: #28a745 !important; color: white !important; }
+.option-btn.wrong { background-color: #dc3545 !important; color: white !important; }
+
+/* --- ⏱️ 10. Timer & Score Visibility --- */
+.quiz-header-info { display: flex; justify-content: space-between; align-items: center; background: #ffffff; padding: 15px 25px; border-radius: 15px; margin-bottom: 25px; border: 1px solid #e0e0e0; box-shadow: 0 4px 12px rgba(0,0,0,0.03); }
+#timer, #score-count { font-size: 18px !important; font-weight: 800 !important; color: #1a73e8 !important; background: #f1f7ff; padding: 8px 18px; border-radius: 50px; display: flex; align-items: center; gap: 10px; border: 1px solid rgba(26, 115, 232, 0.1); }
+#timer::before { content: "⏳"; font-size: 20px; }
+#score-count::before { content: "🏆"; font-size: 20px; }
+
+/* --- 📍 Navigation Dots Colors --- */
+.nav-dot.correct-nav { background-color: #28a745 !important; color: white !important; border: none !important; }
+.nav-dot.wrong-nav { background-color: #dc3545 !important; color: white !important; border: none !important; }
+
+/* --- 🏆 13. SCREENSHOT එකේ විදියටම LEADERBOARD එක (Daraz Premium Look) --- */
+.leaderboard-wrapper {
+    background: white; border-radius: 15px; overflow: hidden;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.05); margin-top: 10px;
+}
+
+.leaderboard-header-row {
+    background: #1a73e8; color: white; padding: 12px 10px;
+    display: grid; grid-template-columns: 60px 1fr 100px;
+    font-weight: 800; text-align: center; font-size: 14px;
+}
+
+.leaderboard-user-card {
+    display: grid; grid-template-columns: 60px 1fr 100px;
+    align-items: center; padding: 15px 10px; border-bottom: 1px solid #f0f0f0;
+}
+
+.user-rank-box { display: flex; flex-direction: column; align-items: center; font-weight: 800; font-size: 14px; }
+.rank-medal { font-size: 20px; margin-bottom: -2px; }
+
+.user-details-box { padding-left: 5px; overflow: hidden; }
+.user-name-text { font-size: 16px; font-weight: 800; color: #333; display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.user-email-text { font-size: 11px; color: #666; display: block; }
+.user-province-text { font-size: 11px; color: #1a73e8; font-weight: 700; margin-top: 2px; display: block; }
+
+.user-score-box { display: flex; flex-direction: column; align-items: center; }
+.score-pill-screenshot { background: #1a73e8; color: white; padding: 5px 12px; border-radius: 50px; font-weight: 800; font-size: 13px; }
+.time-taken-text { font-size: 10px; color: #888; margin-top: 3px; font-weight: 700; }
+
+.top-rank-bg { background-color: #fffdf0; }
+
+/* --- 📊 14. EXAM HISTORY (Modern Cards) --- */
+.history-card-premium {
+    background: white; border-radius: 12px; padding: 15px; margin-bottom: 12px;
+    display: flex; justify-content: space-between; align-items: center;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05); border: 1px solid #eee; border-left: 5px solid #1a73e8;
 }
